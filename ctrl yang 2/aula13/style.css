@@ -1,0 +1,127 @@
+/* Reset básico e fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121218;
+    color: #e4e4e7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* Título principal */
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Container principal das listas */
+#lista {
+    width: 100%;
+    max-width: 500px;
+    background-color: #1e1e26;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    margin-bottom: 24px;
+}
+
+/* Títulos das categorias */
+#lista h3 {
+    text-transform: capitalize;
+    color: #a78bfa;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    margin-top: 18px;
+}
+
+#lista h3:first-child {
+    margin-top: 0;
+}
+
+/* Blocos de cada categoria */
+#jogos, #series, #filmes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Área onde os itens adicionados aparecem */
+#pj, #ps, #pf {
+    background-color: #14141a;
+    border-left: 3px solid #7c3aed;
+    padding: 10px 12px;
+    border-radius: 6px;
+    min-height: 40px;
+    font-size: 0.95rem;
+    color: #d4d4d8;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+/* Campos de texto */
+input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: #272732;
+    border: 1px solid #3f3f4e;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* Espaçamento dos <p> vazios usados no HTML */
+body > p:empty {
+    margin: 6px 0;
+}
+
+/* Estilo geral dos botões */
+button {
+    width: 100%;
+    max-width: 240px;
+    padding: 11px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    background-color: #7c3aed;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+    background-color: #6d28d9;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Destaque em vermelho para o botão de limpar tudo */
+#lt {
+    background-color: #dc2626;
+}
+
+#lt:hover {
+    background-color: #b91c1c;
+}

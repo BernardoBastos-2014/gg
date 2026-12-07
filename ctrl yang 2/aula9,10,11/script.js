@@ -1,7 +1,11 @@
 const CLASSE = document.getElementById("classe");
 const RACA = document.getElementById("raca");
 const IMAGEM = document.getElementById("imagen-personagen");
-
+const BTN_SALVAR =document.getElementById("btn-salvar")
+const BTN_CARREGAR =document.getElementById("btn-carregar")
+const HP = document.getElementById("hp")
+const MANA = document.getElementById("mana")
+const DINHEIRO = document.getElementById("dinheiro")
 const nomesRaca = {
     huggy: "HuggyWuggy"
 };
@@ -57,3 +61,39 @@ function tentarCarregar(caminhoBase, indice, tentativa){
 
 CLASSE.addEventListener("change", atualizarImagen);
 RACA.addEventListener("change", atualizarImagen);
+
+BTN_SALVAR.addEventListener("click", function(){
+    const NOMEATUAL= document.getElementById("nome").value
+    const XPATUAL = document.getElementById("XP").value
+    const CLASSEATUAL = CLASSE.value
+    const RACAATUAL = RACA.value
+    const HPATUAL = HP.value
+    const MANAATUAL = MANA.value
+    const DINHAIROATUAL = DINHEIRO.value
+    const fichaObjeto = {
+        nome: NOMEATUAL,
+        xp: XPATUAL,
+        classe: CLASSEATUAL,
+        raca: RACAATUAL,
+        hp: HPATUAL,
+        mana: MANAATUAL,
+        dinheiro: DINHAIROATUAL
+    }
+    const fichaEmJSON =  JSON.stringify(fichaObjeto)
+    localStorage.setItem("minhaFichaDeRPG", fichaEmJSON)
+})
+
+BTN_CARREGAR.addEventListener("click", function(){
+    const fichaEmJSON = localStorage.getItem("minhaFichaDeRPG")
+    if(fichaEmJSON){
+        const fichaObjeto = JSON.parse(fichaEmJSON)
+        document.getElementById("nome").value = fichaObjeto.nome
+        document.getElementById("XP").value = fichaObjeto.xp
+        CLASSE.value = fichaObjeto.classe
+        RACA.value = fichaObjeto.raca
+        HP.value = fichaObjeto.hp
+        MANA.value = fichaObjeto.mana
+        DINHEIRO.value = fichaObjeto.dinheiro
+        atualizarImagen()
+    }
+})

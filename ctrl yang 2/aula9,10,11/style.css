@@ -1,0 +1,248 @@
+/* Importando uma fonte com estilo clássico/fantasia do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+/* =========================================
+   Reset e Configurações Globais
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1a1d;
+    color: #d4c3a3; /* Tom de pergaminho/osso */
+    font-family: 'Crimson Text', serif;
+    font-size: 18px;
+    padding: 20px;
+    line-height: 1.5;
+}
+
+/* Esconde tags <hr> padrão, pois faremos bordas personalizadas */
+hr {
+    display: none; 
+}
+
+/* =========================================
+   Inputs, Selects e Textareas
+   ========================================= */
+input, select, textarea {
+    background-color: #242428;
+    border: 1px solid #5c4e36;
+    color: #e8e3d9;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #cba153; /* Dourado ao focar */
+    box-shadow: 0 0 5px rgba(203, 161, 83, 0.5);
+}
+
+textarea {
+    resize: vertical; /* Permite redimensionar apenas para baixo */
+}
+
+/* Estilo específico para inputs numéricos (remover as setinhas padrão se quiser) */
+input[type="number"] {
+    text-align: center;
+    width: 80px;
+}
+
+/* =========================================
+   Cabeçalho (Informações Básicas)
+   ========================================= */
+.conteiner header section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: linear-gradient(145deg, #222226, #1e1e21);
+    padding: 20px;
+    border: 2px solid #5c4e36;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    align-items: flex-end;
+}
+
+.conteiner header section div {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 120px;
+}
+
+.conteiner header section p {
+    font-weight: 700;
+    color: #cba153;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   Corpo Principal e Layout
+   ========================================= */
+/* Atributos Básicos (For, Def, etc) */
+main section > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    background-color: #1e1e21;
+    padding: 20px;
+    border: 1px solid #3a3225;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+main section h2 {
+    width: 100%;
+    color: #cba153;
+    border-bottom: 1px solid #5c4e36;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+main section > div > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #26262a;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: 1px solid #443a2a;
+}
+
+main section > div > div p {
+    font-weight: bold;
+    color: #e8e3d9;
+}
+
+/* =========================================
+   Grid Inferior: Status, Imagem e Cartões
+   ========================================= */
+.Status-e-Imagen {
+    display: grid;
+    grid-template-columns: 200px 300px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .Status-e-Imagen {
+        grid-template-columns: 1fr 1fr;
+    }
+    .cards-conteiner {
+        grid-column: 1 / span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .Status-e-Imagen {
+        grid-template-columns: 1fr;
+    }
+    .cards-conteiner {
+        grid-column: 1 / span 1;
+    }
+}
+
+/* Containers de HP, Mana, Dinheiro */
+.status-conteiner {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.status-conteiner div {
+    background: #2a1616; /* Fundo avermelhado escuro para dar destaque a HP/Status */
+    padding: 15px;
+    border: 1px solid #5c2b2b;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.status-conteiner div:nth-child(2) {
+    background: #16202a; /* Fundo azulado para Mana */
+    border-color: #2b435c;
+}
+
+.status-conteiner div:nth-child(3) {
+    background: #2a2516; /* Fundo dourado/âmbar para Dinheiro */
+    border-color: #5c4e2b;
+}
+
+.status-conteiner p {
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-conteiner input {
+    font-size: 24px;
+    font-weight: bold;
+    width: 100%;
+}
+
+/* Imagem do Personagem */
+.imagen-conteiner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+    padding: 10px;
+    border: 2px solid #5c4e36;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+}
+
+.imagen-conteiner img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* Textareas / Text Cards (Inventário, Magias, etc) */
+.cards-conteiner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.text-card {
+    background-color: #1e1e21;
+    border: 1px solid #3a3225;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.text-card h2 {
+    color: #cba153;
+    font-size: 18px;
+    border-bottom: 1px solid #5c4e36;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+/* Ajustes finos nos textareas dependendo do conteúdo */
+.text-card textarea {
+    flex-grow: 1;
+    font-family: 'Courier New', Courier, monospace; /* Fonte mono para inventário/textos fica legal */
+    min-height: 150px;
+}
